@@ -50,6 +50,14 @@ https://advisor-scoreboard.netlify.app/?key=BOARD_VIEW_KEY
 
 One store only: add `&store=LFS`, `&store=LCD` or `&store=SFS`. The store strip, ranking and leaders then cover that store alone.
 
+### iPhone and iPad
+
+The same link works on phones and tablets. Touch screens and narrow or squarish windows get a scrolling layout with every ranked advisor on one list (no page rotation):
+- **iPhone:** store cards stacked, each advisor as a card (rank, name, store, hours bar, then ROs · Hrs/RO · CP $/RO · Sales · Text %), leaders in a 2×2 grid.
+- **iPad:** the full table; leaders beside it in landscape and below it in portrait. Rotating redraws it.
+- In Safari, Share › Add to Home Screen opens it full screen as "Advisor Board".
+- `&view=tv` or `&view=mobile` forces a layout (for example, a TV browser that reports itself as a touch screen).
+
 ## What Muse sends
 
 **From a browser:** open `https://advisor-scoreboard.netlify.app/upload.html`, enter the upload token, choose the workbook (or paste JSON) and click Upload. The page shows the month, the closed-RO and text dates, the number of advisors, total hours and any warnings.
