@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service Advisor Scoreboard</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Brand tokens — swap these for official Lewis 80 colors */
+:root{color-scheme:dark;--bg:#081526;--panel:#0f2138;--line:#1d3555;--ink:#f3f6fa;--dim:#9db0c8;--red:#e3122d;--bar:#4aa8ff;--gold:#f2c14e;
+--lfs:#4aa8ff;--lcd:#f08a3c;--sfs:#3ec7a5}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+body{color:var(--ink);font:20px/1.3 Inter,system-ui,sans-serif}
+.num,h1,h2,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:var(--bg);transform-origin:center;display:grid;grid-template-rows:118px 168px minmax(0,1fr) 50px;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<style>
+header{display:grid;grid-template-columns:420px 1fr 420px;align-items:center;padding:0 48px;background:linear-gradient(#0d1f37,#081526);border-bottom:4px solid var(--red)}
+.brand{display:flex;align-items:center;gap:18px}
+.brand svg{height:74px;width:auto}
+.brand small{display:block;color:var(--dim);font-size:18px;line-height:1.2}
+.brand b{display:block;font-size:22px}
+h1{margin:0;text-align:center;font-size:66px;font-weight:700;line-height:1}
+.when{text-align:right}
+.when .num{font-size:52px;font-weight:600;line-height:1}
+.when div{color:var(--dim);font-size:19px}
+</style>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 170 84" aria-label="Lewis 80">
+      <rect x="2" y="2" width="166" height="80" rx="12" fill="none" stroke="#e3122d" stroke-width="4"/>
+      <text x="14" y="58" textLength="88" lengthAdjust="spacingAndGlyphs" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="44" fill="#f3f6fa">LEWIS</text>
+      <rect x="112" y="16" width="44" height="52" rx="6" fill="#e3122d"/>
+      <text x="134" y="58" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="42" fill="#fff">80</text>
+    </svg>
+    <div><b>Lewis Automotive Group</b><small id="scope">All stores</small></div>
+  </div>
+  <h1>Service Advisor Scoreboard</h1>
+  <div class="when"><div class="num" id="clock"></div><div id="period"></div></div>
+</header>
+
+<style>
+.stores{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:22px 48px 0}
+.store{background:var(--panel);border-radius:14px;padding:14px 24px;display:grid;grid-template-columns:repeat(4,1fr);align-content:center;gap:8px 14px;border-left:8px solid var(--c)}
+.store h2{grid-column:1/-1;margin:0;font-size:32px;font-weight:700;line-height:1;display:flex;align-items:baseline;gap:12px}
+.store h2 small{font-family:Inter,sans-serif;font-size:16px;color:var(--dim);font-weight:500}
+.kv .num{font-size:38px;font-weight:600;line-height:1}
+.kv div:last-child{color:var(--dim);font-size:16px}
+</style>
+<section class="stores" id="stores"></section>
+
+<style>
+main{min-height:0;display:grid;grid-template-columns:1fr 440px;gap:28px;padding:22px 48px 18px}
+.board{min-height:0;background:var(--panel);border-radius:16px;padding:10px 26px 14px;display:flex;flex-direction:column}
+.thead,.row{display:grid;grid-template-columns:64px 290px 78px minmax(0,1fr) 84px 100px 116px 150px 96px;align-items:center;gap:12px}
+.thead{color:var(--dim);font-size:17px;font-weight:600;padding:10px 0;border-bottom:2px solid var(--line)}
+.thead span{text-align:center}.thead span:nth-child(2){text-align:left}
+.rows{flex:1;display:grid;grid-template-rows:repeat(10,1fr);transition:opacity .5s}
+.row{border-bottom:1px solid var(--line);font-size:26px}
+.row:last-child{border-bottom:0}
+.rk{font-family:"Barlow Condensed",sans-serif;font-size:40px;font-weight:700;color:var(--dim);text-align:center}
+.top .rk{color:var(--bg);background:var(--gold);border-radius:10px;line-height:52px}
+.nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{font-size:17px;font-weight:700;text-align:center;border-radius:6px;padding:4px 0;color:#081526;background:var(--c)}
+.hrs{display:grid;grid-template-columns:minmax(0,1fr) 90px;align-items:center;gap:12px}
+.hrs u{display:block;height:26px}
+.hrs i{display:block;height:100%;background:var(--bar);border-radius:0 6px 6px 0;transition:width .8s}
+.hrs .num{text-align:right}
+.hrs .num{font-size:36px;font-weight:700;white-space:nowrap}
+.row .r{text-align:center;font-family:"Barlow Condensed",sans-serif;font-size:34px;font-weight:600}
+.row .na{color:#5d7391}
+.pager{display:flex;justify-content:space-between;align-items:center;color:var(--dim);font-size:17px;padding-top:8px}
+.dots{display:flex;gap:8px}.dots b{width:34px;height:6px;border-radius:3px;background:var(--line)}.dots b.on{background:var(--red)}
+</style>
+<main>
+  <section class="board">
+    <div class="thead"><span>Rank</span><span>Advisor</span><span>Store</span><span>Total hours sold</span><span>ROs</span><span>Hrs / RO</span><span>CP $ / RO</span><span>Total sales</span><span>Text %</span></div>
+    <div class="rows" id="rows"></div>
+    <div class="pager"><span id="pageLabel"></span><div class="dots" id="dots"></div></div>
+  </section>
+
+<style>
+.leaders{min-height:0;display:grid;grid-template-rows:auto repeat(4,minmax(0,1fr));gap:12px}
+.leaders h2{margin:0;font-size:34px;font-weight:700;line-height:1}
+.ld{background:var(--panel);border-radius:16px;padding:10px 22px;display:flex;flex-direction:column;justify-content:center;border-top:5px solid var(--gold)}
+.ld .cat{color:var(--dim);font-size:18px;font-weight:600}
+.ld .big{font-size:54px;font-weight:700;line-height:1;color:var(--gold);margin:6px 0 4px}
+.ld .who{font-size:25px;font-weight:600}
+.ld .who span{color:var(--dim);font-weight:500;font-size:19px}
+</style>
+  <aside class="leaders" id="leaders"><h2>Category leaders</h2></aside>
+</main>
+
+<style>
+footer{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 48px;background:#050e1a;color:var(--dim);font-size:17px;border-top:1px solid var(--line)}
+footer #source{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+footer .upd{flex:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+footer .upd i{width:10px;height:10px;border-radius:50%;background:#22c55e}
+footer .upd.stale{color:#facc15} footer .upd.stale i{background:#facc15}
+footer .upd.old{color:#ef4444} footer .upd.old i{background:#ef4444}
+footer .upd.wait i{background:#5d7391}
+.msg{grid-row:1/-1;align-self:center;text-align:center;font-size:30px;color:var(--dim);padding:40px}
+</style>
+<footer><span id="source">Lewis Automotive Group · Tekion</span><span class="upd wait" id="upd"><i></i><span id="updated">Loading…</span></span></footer>
+</div>
+
+<script>
+{
+/* ============================================================
+   DATA: the board reads /api/board (the latest upload saved by /api/ingest) and re-checks every few minutes.
+   TV link:   https://advisor-scoreboard.netlify.app/?key=BOARD_VIEW_KEY
+   One store: add &store=LFS (or LCD / SFS)
+   ============================================================ */
+const Q = new URLSearchParams(location.search);
+const VIEW_KEY = Q.get("key");
+const FEED = { url:"/api/board" + (VIEW_KEY ? "?key=" + encodeURIComponent(VIEW_KEY) : ""), pollMinutes:5, staleHours:26, oldHours:50 };
+const PAGE_SECONDS = 15;           // rotation speed per page of 10
+const MIN_RO_RANK = 10;            // hide advisors under this many ROs from the ranking (store totals still count them)
+const MIN_RO_LEADER = 30;          // minimum ROs to qualify for ratio leaders
+
+const STORES = {
+  LFS:{name:"Lewis Ford",      c:"var(--lfs)"},
+  LCD:{name:"Lewis CDJR",      c:"var(--lcd)"},
+  SFS:{name:"Springdale Ford", c:"var(--sfs)"}
+};
+const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+/* ---------- helpers ---------- */
+const $ = id=>document.getElementById(id);
+const esc = s=>String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const n0 = v=>Number(v)||0;
+const money = n=>"$"+Math.round(n0(n)).toLocaleString("en-US");
+const kMoney = n=>{n=n0(n);return n>=1000?"$"+(n/1000).toFixed(n>=100000?0:1)+"K":money(n)};
+const pct = n=>n==null?null:Math.round(n*100)+"%";
+const ymd = s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?new Date(+m[1],+m[2]-1,+m[3]):null};   // local date, not UTC
+const md = s=>{const d=ymd(s);return d?`${d.toLocaleDateString("en-US",{weekday:"short"})} ${d.getMonth()+1}/${d.getDate()}`:""};
+const storeFilter = (Q.get("store")||"").toUpperCase();
+
+/* ---------- scale 1920x1080 stage to any screen ---------- */
+const stage=$("stage");
+const fit=()=>{const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`};
+addEventListener("resize",fit);fit();
+
+/* ---------- clock ---------- */
+const tick=()=>{$("clock").textContent=new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})};
+tick();setInterval(tick,15000);
+
+let DATA=null, SHOWN="", page=0, pages=[], rotTimer;
+
+function periodLabel(d){
+  const end=ymd(d.rosThrough);
+  if(!end) return "Month to date";
+  return `${MONTH_NAMES[end.getMonth()]} 1–${end.getDate()}, ${end.getFullYear()} · MTD`;
+}
+
+function render(d){
+  const storeKeys=storeFilter&&STORES[storeFilter]?[storeFilter]:Object.keys(STORES).filter(k=>d.stores?.[k]);
+  $("scope").textContent=storeKeys.length===1?STORES[storeKeys[0]].name:"All stores";
+  $("period").textContent=periodLabel(d);
+  $("source").textContent="Tekion Advisor Performance (closed ROs" + (d.rosThrough?` through ${md(d.rosThrough)}`:"") + ")" +
+    (d.textsThrough?` · Technology Utilization (texts through ${md(d.textsThrough)})`:"") +
+    ` · Ranked advisors have ${MIN_RO_RANK}+ ROs; store totals include everyone`;
+
+  // store strip: totals for every advisor, hidden ones included
+  $("stores").style.gridTemplateColumns=`repeat(${storeKeys.length},1fr)`;
+  $("stores").innerHTML=storeKeys.map(k=>{const s=d.stores?.[k]||{};const st=STORES[k];
+    return `<div class="store" style="--c:${st.c}"><h2>${esc(st.name)}<small>${esc(k)}</small></h2>
+    ${[[kMoney(s.sales),"Total sales"],[n0(s.ros).toLocaleString("en-US"),"ROs"],[n0(s.hours).toFixed(1),"Hours sold"],[s.ros?(s.hours/s.ros).toFixed(2):"—","Hrs / RO"]]
+      .map(([v,l])=>`<div class="kv"><div class="num">${esc(v)}</div><div>${l}</div></div>`).join("")}</div>`}).join("");
+
+  // ranked list
+  const list=(d.advisors||[]).filter(a=>storeKeys.includes(a.store)&&n0(a.ros)>=MIN_RO_RANK).sort((a,b)=>n0(b.hours)-n0(a.hours));
+  const max=Math.max(...list.map(a=>n0(a.hours)),1);
+  pages=[];for(let i=0;i<list.length;i+=10)pages.push(list.slice(i,i+10).map((a,j)=>({...a,rank:i+j+1,w:n0(a.hours)/max})));
+  if(page>=pages.length)page=0;
+  if(!pages.length){showMsg("No advisors with "+MIN_RO_RANK+"+ ROs yet this month.");}
+  else drawPage();
+
+  // leaders
+  const q=list.filter(a=>n0(a.ros)>=MIN_RO_LEADER);
+  const best=(arr,f)=>arr.filter(a=>f(a)!=null).sort((a,b)=>f(b)-f(a))[0];
+  const L=[
+    ["Total sales",best(list,a=>a.sales),a=>money(a.sales),""],
+    ["Hours per RO",best(q,a=>a.hrsPerRo),a=>n0(a.hrsPerRo).toFixed(2),`min ${MIN_RO_LEADER} ROs`],
+    ["Text %",best(q,a=>a.textPct),a=>pct(a.textPct),`min ${MIN_RO_LEADER} ROs`],
+    ["ROs written",best(list,a=>a.ros),a=>a.ros,""]
+  ];
+  $("leaders").innerHTML="<h2>Category leaders</h2>"+L.map(([cat,a,f,note])=>a?`<div class="ld"><div class="cat">${cat}${note?" · "+note:""}</div><div class="big">${esc(f(a))}</div><div class="who">${esc(a.name)} <span>${esc(STORES[a.store].name)}</span></div></div>`:"").join("");
+  DATA=d;
+  freshness();
+}
+
+function drawPage(){
+  const rows=$("rows"), p=pages[page]||[];
+  rows.style.opacity=0;
+  setTimeout(()=>{
+    rows.innerHTML=p.map(a=>{const st=STORES[a.store];
+      const tp=pct(a.textPct);
+      return `<div class="row${a.rank<=3?" top":""}">
+        <div class="rk">${a.rank}</div>
+        <div class="nm">${esc(a.name)}</div>
+        <div class="chip" style="--c:${st.c}">${esc(a.store)}</div>
+        <div class="hrs"><u><i style="width:${(a.w*100).toFixed(1)}%"></i></u><span class="num">${n0(a.hours).toFixed(1)}</span></div>
+        <div class="r">${n0(a.ros)}</div>
+        <div class="r">${n0(a.hrsPerRo).toFixed(2)}</div>
+        <div class="r">${a.cpRos&&a.cpPerRo!=null?money(a.cpPerRo):'<span class="na">—</span>'}</div>
+        <div class="r">${money(a.sales)}</div>
+        <div class="r">${tp??'<span class="na">—</span>'}</div>
+      </div>`}).join("");
+    rows.style.opacity=1;
+  },350);
+  const first=page*10+1,last=page*10+p.length,total=pages.reduce((n,x)=>n+x.length,0);
+  $("pageLabel").textContent=`Ranked by total hours sold · showing ${first}–${last} of ${total} advisors`;
+  $("dots").innerHTML=pages.length<2?"":pages.map((_,i)=>`<b class="${i===page?"on":""}"></b>`).join("");
+  clearTimeout(rotTimer);
+  if(pages.length>1)rotTimer=setTimeout(()=>{page=(page+1)%pages.length;drawPage()},PAGE_SECONDS*1000);
+}
+
+function showMsg(text){
+  clearTimeout(rotTimer);
+  $("rows").style.opacity=1;
+  $("rows").innerHTML=`<div class="msg">${esc(text)}</div>`;
+  $("pageLabel").textContent=""; $("dots").innerHTML="";
+}
+
+// Updated pill: green dot when fresh, yellow when older than staleHours, red when older than oldHours.
+function freshness(){
+  const el=$("upd"), txt=$("updated");
+  if(!DATA) return;
+  const ref=DATA.asOf||DATA.receivedAt;     // age of the data itself, not of the upload
+  const t=ref?new Date(ref):null;
+  const hrs=t?(Date.now()-t.getTime())/36e5:0;
+  el.classList.remove("wait");
+  el.classList.toggle("stale",hrs>=FEED.staleHours&&hrs<FEED.oldHours);
+  el.classList.toggle("old",hrs>=FEED.oldHours);
+  const when=t?t.toLocaleString("en-US",{weekday:"short",hour:"numeric",minute:"2-digit"}):"";
+  txt.textContent=(hrs>=FEED.staleHours?"Data delayed · updated ":"Updated ")+when;
+}
+
+async function getJSON(u){const r=await fetch(u+(u.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(r.status);return r.json();}
+async function poll(){
+  try{
+    const d=await getJSON(FEED.url);
+    if(d&&Array.isArray(d.advisors)){
+      const sig=[d.receivedAt,d.asOf].join("|");
+      if(sig!==SHOWN){try{render(d);SHOWN=sig}catch(err){if(!DATA)showMsg("The latest upload couldn’t be shown: "+err.message+".")}}
+    }
+  }catch(e){
+    if(!DATA){
+      showMsg(String(e.message)==="401"?(VIEW_KEY?"This board link’s key doesn’t match the site’s BOARD_VIEW_KEY.":"This board link is missing its view key. Add ?key=… to the end of the address."):"Waiting for the first data upload…");
+      $("updated").textContent="Waiting for data";
+    }
+  }
+  freshness();
+}
+
+poll(); setInterval(poll,FEED.pollMinutes*60000);
+setInterval(freshness,60000);
+
+// Reload once a day at 4 AM so the TVs pick up any change to this page
+(function nightly(){const n=new Date(),t=new Date(n);t.setHours(4,0,0,0);if(t<=n)t.setDate(t.getDate()+1);setTimeout(()=>location.reload(),t-n);})();
+}
+</script>
+</body>
+</html>

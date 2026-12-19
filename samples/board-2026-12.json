@@ -1,0 +1,28 @@
+{
+ "month": "2026-12",
+ "rosThrough": "2026-12-17",
+ "textsThrough": "2026-12-16",
+ "asOf": "2026-12-17T18:00:00-06:00",
+ "advisors": [
+  {"name": "Christian Clegg", "store": "LFS", "hours": 162.7, "ros": 110, "sales": 48024.98, "cpSales": 14910.81, "cpRos": 101, "textRos": 41, "textPct": 0.44, "mpviRos": 91, "videoRos": 0},
+  {"name": "Kaleb Forguson", "store": "LFS", "hours": 147.6, "ros": 93, "sales": 54058.5, "cpSales": 21109.14, "cpRos": 85, "textRos": 64, "textPct": 0.78, "mpviRos": 81, "videoRos": 3},
+  {"name": "Jimmy Johnson", "store": "LFS", "hours": 128.1, "ros": 90, "sales": 33080.03, "cpSales": 20426.76, "cpRos": 89, "textRos": 74, "textPct": 0.85, "mpviRos": 84, "videoRos": 1},
+  {"name": "Christopher Franco", "store": "LFS", "hours": 127.8, "ros": 34, "sales": 38859.8, "cpSales": 30827.43, "cpRos": 32, "textRos": 20, "textPct": 0.63, "mpviRos": 31, "videoRos": 0},
+  {"name": "Jordan Forguson", "store": "LFS", "hours": 90.7, "ros": 56, "sales": 25434.49, "cpSales": 0, "cpRos": 3, "textRos": null, "textPct": null, "mpviRos": null, "videoRos": null},
+  {"name": "Jason Organ", "store": "SFS", "hours": 81.5, "ros": 46, "sales": 23071.92, "cpSales": 20102.95, "cpRos": 36, "textRos": 0, "textPct": 0, "mpviRos": 22, "videoRos": 0},
+  {"name": "Jesse Medina", "store": "LCD", "hours": 78.7, "ros": 39, "sales": 27903.69, "cpSales": 16255.07, "cpRos": 26, "textRos": 31, "textPct": 0.97, "mpviRos": 19, "videoRos": 0},
+  {"name": "Josh Bostick", "store": "SFS", "hours": 73.36, "ros": 56, "sales": 24307.4, "cpSales": 17632.38, "cpRos": 44, "textRos": 0, "textPct": 0, "mpviRos": 25, "videoRos": 0},
+  {"name": "Grant Dunivan", "store": "LCD", "hours": 56.1, "ros": 84, "sales": 18855.9, "cpSales": 17158.11, "cpRos": 81, "textRos": 72, "textPct": 0.92, "mpviRos": 76, "videoRos": 0},
+  {"name": "Ivan Pina", "store": "LCD", "hours": 54.8, "ros": 45, "sales": 18853.79, "cpSales": 12007.02, "cpRos": 42, "textRos": 34, "textPct": 0.85, "mpviRos": 39, "videoRos": 0},
+  {"name": "Jose Aguilar", "store": "LFS", "hours": 49.9, "ros": 70, "sales": 12516.83, "cpSales": 9778.58, "cpRos": 69, "textRos": 39, "textPct": 0.65, "mpviRos": 60, "videoRos": 0},
+  {"name": "Andy McEntire", "store": "LCD", "hours": 39.3, "ros": 23, "sales": 9689.83, "cpSales": 205, "cpRos": 10, "textRos": 2, "textPct": 0.1, "mpviRos": 7, "videoRos": 0},
+  {"name": "Ben Rodriguez", "store": "LCD", "hours": 15, "ros": 19, "sales": 3921.99, "cpSales": 3152.57, "cpRos": 15, "textRos": 13, "textPct": 0.93, "mpviRos": 13, "videoRos": 0},
+  {"name": "Natasha Marquez", "store": "LFS", "hours": 11.3, "ros": 17, "sales": 1543.52, "cpSales": 1205.88, "cpRos": 17, "textRos": null, "textPct": null, "mpviRos": null, "videoRos": null},
+  {"name": "Bo Lizar", "store": "LCD", "hours": 5.2, "ros": 5, "sales": 1900.83, "cpSales": 506.51, "cpRos": 4, "textRos": 4, "textPct": 1, "mpviRos": 4, "videoRos": 0},
+  {"name": "Ronnie Mitchell", "store": "SFS", "hours": 5.2, "ros": 3, "sales": 1523.32, "cpSales": 254.06, "cpRos": 1, "textRos": 0, "textPct": 0, "mpviRos": 3, "videoRos": 0},
+  {"name": "Shelby Stamps", "store": "LCD", "hours": 4, "ros": 1, "sales": 2584.7, "cpSales": 2584.7, "cpRos": 1, "textRos": 0, "textPct": 0, "mpviRos": 1, "videoRos": 0},
+  {"name": "Josiah Elam", "store": "LFS", "hours": 3.6, "ros": 5, "sales": 1482.87, "cpSales": 1258.57, "cpRos": 2, "textRos": null, "textPct": null, "mpviRos": null, "videoRos": null},
+  {"name": "Stephanie O'Gorman", "store": "LFS", "hours": 2.4, "ros": 3, "sales": 691.35, "cpSales": 691.35, "cpRos": 3, "textRos": 3, "textPct": 1, "mpviRos": 3, "videoRos": 0},
+  {"name": "Tre Forguson", "store": "LFS", "hours": 2, "ros": 1, "sales": 186.24, "cpSales": 186.24, "cpRos": 1, "textRos": null, "textPct": null, "mpviRos": null, "videoRos": null}
+ ]
+}
