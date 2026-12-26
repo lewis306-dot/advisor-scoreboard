@@ -8,11 +8,36 @@ export const STORE_NAME = 'advisor-scoreboard';
 export const STALE_MINUTES = 26 * 60; // /api/status reports ok:false once the data is older than this
 
 // POST /api/ingest
-export async function ingest(req, store, token) {
+// Token model (fixed Dec 26, 2026 after repeated 401s):
+// - The LIVE token is stored in Blobs under 'ingest-token' and read fresh on
+//   every request, so changing it never needs a redeploy.
+// - The INGEST_TOKEN env var is the MASTER token. A deployed function only
+//   sees the env value from its last deploy, so the env var alone went stale
+//   whenever the token was edited in Netlify settings — that desync was the
+//   401 loop. The master token is always accepted as a fallback, and it can
+//   rotate the live token without a redeploy: send it as the Bearer token
+//   plus the header  x-set-ingest-token: <new value>.
+// - On a 401 the response reports sentLength/expectedLength (lengths only,
+//   never values) so a bad copy is diagnosable at a glance.
+export async function ingest(req, store, envToken) {
   if (req.method !== 'POST') return json({ ok: false, error: 'Use POST.' }, 405);
-  const sent = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '') || req.headers.get('x-ingest-token');
-  if (!token) return json({ ok: false, error: 'INGEST_TOKEN is not set on the site.' }, 500);
-  if (!same(sent, token)) return json({ ok: false, error: 'Unauthorized.' }, 401);
+  const sent = ((req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '') || req.headers.get('x-ingest-token') || '').trim();
+  const master = envToken ? String(envToken).trim() : '';
+  let live = '';
+  try { const t = await store.get('ingest-token'); if (t) live = String(t).trim(); } catch (_) {}
+  const expected = live || master;
+  if (!expected && !master) return json({ ok: false, error: 'INGEST_TOKEN is not set on the site.' }, 500);
+
+  const setTo = (req.headers.get('x-set-ingest-token') || '').trim();
+  if (setTo) {
+    if (!master || !same(sent, master)) return json({ ok: false, error: 'Unauthorized.', sentLength: sent.length, expectedLength: master.length }, 401);
+    await store.set('ingest-token', setTo);
+    return json({ ok: true, tokenUpdated: true, tokenLength: setTo.length });
+  }
+
+  if (!same(sent, expected) && !(master && same(sent, master))) {
+    return json({ ok: false, error: 'Unauthorized.', sentLength: sent.length, expectedLength: expected.length }, 401);
+  }
 
   const receivedAt = new Date().toISOString();
   const type = (req.headers.get('content-type') || '').toLowerCase();
