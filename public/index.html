@@ -87,7 +87,7 @@ main{min-height:0;display:grid;grid-template-columns:1fr 440px;gap:28px;padding:
 </style>
 <main>
   <section class="board">
-    <div class="thead"><span>Rank</span><span>Advisor</span><span>Store</span><span>Total hours sold</span><span>ROs</span><span>Hrs / RO</span><span>CP $ / RO</span><span>Total sales</span><span>Text %</span></div>
+    <div class="thead"><span>Rank</span><span>Advisor</span><span>Store</span><span>Total hours sold</span><span>ROs</span><span>Hrs / RO</span><span>CP $ / RO</span><span>Service gross</span><span>Text %</span></div>
     <div class="rows" id="rows"></div>
     <div class="pager"><span id="pageLabel"></span><div class="dots" id="dots"></div></div>
   </section>
@@ -259,7 +259,7 @@ function render(d){
   $("stores").style.gridTemplateColumns=`repeat(${storeKeys.length},1fr)`;
   $("stores").innerHTML=storeKeys.map(k=>{const s=d.stores?.[k]||{};const st=STORES[k];
     return `<div class="store" style="--c:${st.c}"><h2>${esc(st.name)}<small>${esc(k)}</small></h2>
-    ${[[kMoney(s.sales),"Total sales"],[n0(s.ros).toLocaleString("en-US"),"ROs"],[n0(s.hours).toFixed(1),"Hours sold"],[s.ros?(s.hours/s.ros).toFixed(2):"—","Hrs / RO"]]
+    ${[[kMoney(s.gross??s.sales),s.gross!=null?"Service gross":"Total sales"],[n0(s.ros).toLocaleString("en-US"),"ROs"],[n0(s.hours).toFixed(1),"Hours sold"],[s.ros?(s.hours/s.ros).toFixed(2):"—","Hrs / RO"]]
       .map(([v,l])=>`<div class="kv"><div class="num">${esc(v)}</div><div>${l}</div></div>`).join("")}</div>`}).join("");
 
   // ranked list
@@ -275,7 +275,7 @@ function render(d){
   const q=list.filter(a=>n0(a.ros)>=MIN_RO_LEADER);
   const best=(arr,f)=>arr.filter(a=>f(a)!=null).sort((a,b)=>f(b)-f(a))[0];
   const L=[
-    ["Total sales",best(list,a=>a.sales),a=>money(a.sales),""],
+    ["Service gross",best(list,a=>a.gross??a.sales),a=>money(a.gross??a.sales),""],
     ["Hours per RO",best(q,a=>a.hrsPerRo),a=>n0(a.hrsPerRo).toFixed(2),`min ${MIN_RO_LEADER} ROs`],
     ["Text %",best(q,a=>a.textPct),a=>pct(a.textPct),`min ${MIN_RO_LEADER} ROs`],
     ["ROs written",best(list,a=>a.ros),a=>a.ros,""]
@@ -299,7 +299,7 @@ function drawPage(){
         <div class="r" data-l="ROs">${n0(a.ros)}</div>
         <div class="r" data-l="Hrs/RO">${n0(a.hrsPerRo).toFixed(2)}</div>
         <div class="r" data-l="CP $/RO">${a.cpRos&&a.cpPerRo!=null?money(a.cpPerRo):'<span class="na">—</span>'}</div>
-        <div class="r" data-l="Sales">${money(a.sales)}</div>
+        <div class="r" data-l="Gross">${money(a.gross??a.sales)}</div>
         <div class="r" data-l="Text %">${tp??'<span class="na">—</span>'}</div>
       </div>`}).join("");
     rows.style.opacity=1;
