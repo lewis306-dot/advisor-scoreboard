@@ -1,7 +1,7 @@
 // Applied to every upload before it is stored: checks the shape and keeps only what the board shows.
 // Board JSON:
 // { month:"YYYY-MM", rosThrough:"YYYY-MM-DD", textsThrough?:"YYYY-MM-DD", asOf?, stores?:{ LFS:{...}, LCD:{...}, SFS:{...} },
-//   advisors:[{ name, store, hours, ros, sales, cpSales, cpRos, textRos?, textPct?, mpviRos?, videoRos?, hrsPerRo?, cpPerRo? }] }
+//   advisors:[{ name, store, hours, ros, sales, gross, cpSales, cpRos, textRos?, textPct?, mpviRos?, videoRos?, hrsPerRo?, cpPerRo? }] }
 // Store totals count every advisor. When "stores" is left out they are added up from all advisors,
 // including the ones the board hides for having too few ROs.
 export const STORES = ['LFS', 'LCD', 'SFS'];
@@ -22,6 +22,7 @@ function advisor(a, i, warnings) {
     hours: r2(num(a?.hours) ?? 0),
     ros: Math.round(num(a?.ros) ?? 0),
     sales: r2(num(a?.sales) ?? 0),
+    gross: r2(num(a?.gross) ?? 0),
     cpSales: r2(num(a?.cpSales) ?? 0),
     cpRos: Math.round(num(a?.cpRos) ?? 0),
     textRos: num(a?.textRos),
@@ -42,7 +43,7 @@ function totalsFrom(advisors) {
     const list = advisors.filter(a => a.store === s);
     if (!list.length) continue;
     const sum = f => list.reduce((x, a) => x + (a[f] || 0), 0);
-    out[s] = { sales: r2(sum('sales')), ros: sum('ros'), hours: r2(sum('hours')), cpSales: r2(sum('cpSales')), cpRos: sum('cpRos') };
+    out[s] = { sales: r2(sum('sales')), gross: r2(sum('gross')), ros: sum('ros'), hours: r2(sum('hours')), cpSales: r2(sum('cpSales')), cpRos: sum('cpRos') };
   }
   return out;
 }
@@ -69,7 +70,7 @@ export function clean(feed) {
     for (const s of STORES) {
       const t = feed.stores[s];
       if (!t) { if (summed[s]) stores[s] = summed[s]; continue; }
-      stores[s] = { sales: r2(num(t.sales) ?? 0), ros: Math.round(num(t.ros) ?? 0), hours: r2(num(t.hours) ?? 0), cpSales: r2(num(t.cpSales) ?? 0), cpRos: Math.round(num(t.cpRos) ?? 0) };
+      stores[s] = { sales: r2(num(t.sales) ?? 0), gross: r2(num(t.gross) ?? 0), ros: Math.round(num(t.ros) ?? 0), hours: r2(num(t.hours) ?? 0), cpSales: r2(num(t.cpSales) ?? 0), cpRos: Math.round(num(t.cpRos) ?? 0) };
       const a = summed[s];
       if (a && (Math.abs(a.ros - stores[s].ros) > 0 || Math.abs(a.hours - stores[s].hours) > 0.5))
         warnings.push(`${s}: store totals (${stores[s].ros} ROs, ${stores[s].hours} hrs) differ from the advisor rows (${a.ros} ROs, ${a.hours} hrs).`);
